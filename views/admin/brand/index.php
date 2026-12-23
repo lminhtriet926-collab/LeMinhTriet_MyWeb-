@@ -1,30 +1,65 @@
-<h2>Quản lý thương hiệu</h2>
 
-<p>Số lượng thương hiệu: <?= count($brands) ?></p>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-1">
+            <i class="bi bi-award text-primary me-2"></i>Quản lý thương hiệu
+        </h3>
+        <span class="text-muted small">Tổng cộng: <strong><?= count($brands) ?></strong> thương hiệu</span>
+    </div>
+    <a href="<?= BASE_URL ?>/admin/index.php?page=brand&action=create" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i> Thêm thương hiệu
+    </a>
+</div>
 
 <?php if (!empty($error)): ?>
-    <div class="alert alert-danger">
-        <?= htmlspecialchars($error) ?>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i><?= htmlspecialchars($error) ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
 <?php endif; ?>
 
-<table border="1" cellpadding="8" cellspacing="0" width="100%">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Tên thương hiệu</th>
-            <th>Slug</th>
-            <th>Trạng thái</th>
-        </tr>
-    </thead>
-    <tbody>
-        <?php foreach ($brands as $item): ?>
-            <tr>
-                <td><?= $item->id ?></td>
-                <td><?= htmlspecialchars($item->name) ?></td>
-                <td><?= htmlspecialchars($item->slug ?? '') ?></td>
-                <td><?= $item->status == 1 ? 'Hiển thị' : 'Ẩn' ?></td>
-            </tr>
-        <?php endforeach; ?>
-    </tbody>
-</table>
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4" style="width: 70px;">ID</th>
+                        <th>Tên thương hiệu</th>
+                        <th>Slug</th>
+                        <th class="text-center">Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (empty($brands)): ?>
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-muted">
+                                Chưa có dữ liệu thương hiệu nào.
+                            </td>
+                        </tr>
+                    <?php else: ?>
+                        <?php foreach ($brands as $item): ?>
+                            <tr>
+                                <td class="ps-4 fw-semibold text-muted">#<?= $item->id ?></td>
+                                <td class="fw-semibold"><?= htmlspecialchars($item->name) ?></td>
+                                <td><code><?= htmlspecialchars($item->slug ?? '') ?></code></td>
+                                <td class="text-center">
+                                    <?php if ($item->status == 1): ?>
+                                        <span class="badge rounded-pill bg-success-subtle text-success px-3">
+                                            Hiển thị
+                                        </span>
+                                    <?php else: ?>
+                                        <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3">
+                                            Ẩn
+                                        </span>
+                                    <?php endif; ?>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
