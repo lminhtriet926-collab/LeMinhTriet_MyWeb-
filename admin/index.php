@@ -1,3 +1,4 @@
+
 <?php
 require_once __DIR__ . "/../config/app.php";
 
@@ -9,27 +10,105 @@ require_once PROJECT_ROOT . "/controllers/admin/ProductController.php";
 require_once PROJECT_ROOT . "/controllers/admin/UserController.php";
 
 $page = $_GET["page"] ?? "dashboard";
+$action = $_GET["action"] ?? "index";
+
 switch ($page) {
     case "dashboard":
         $controller = new DashboardController();
         $controller->index();
         break;
+
     case "category":
         $controller = new CategoryController();
-        $controller->index();
+
+        switch ($action) {
+            case "index":
+
+                $controller->index();
+                break;
+            case "create":
+                $controller->create();
+                break;
+
+            case "store":
+                $controller->store();
+                break;
+            case "edit":
+                $controller->edit();
+                break;
+            case "update":
+                $controller->update();
+                break;
+            default:
+                http_response_code(404);
+                echo "Hành động không tồn tại.";
+                break;
+        }
         break;
+
     case "brand":
         $controller = new BrandController();
-        $controller->index();
+
+        switch ($action) {
+            case "index":
+                $controller->index();
+                break;
+            case "create":
+                $controller->create();
+                break;
+
+            case "store":
+                $controller->store();
+                break;
+            default:
+                http_response_code(404);
+                echo "Hành động không tồn tại.";
+                break;
+        }
         break;
+
     case "product":
         $controller = new ProductController();
-        $controller->index();
+
+        switch ($action) {
+            case "index":
+                $controller->index();
+                break;
+            case "create":
+                $controller->create();
+                break;
+
+            case "store":
+                $controller->store();
+                break;
+            default:
+                http_response_code(404);
+                echo "Hành động không tồn tại.";
+                break;
+        }
         break;
+
     case "user":
         $controller = new UserController();
-        $controller->index();
+
+        switch ($action) {
+            case "index":
+                $controller->index();
+                break;
+            case "create":
+                $controller->create();
+                break;
+
+            case "store":
+                $controller->store();
+                break;
+            default:
+                http_response_code(404);
+                echo "Hành động không tồn tại.";
+                break;
+        }
         break;
+
     default:
         http_response_code(404);
         echo "Trang không tồn tại.";

@@ -85,4 +85,6 @@ class CategoryDAO
         $stmt->execute(["id" => $id]);
         return $stmt->rowCount() > 0;
     }
+   
+
 }

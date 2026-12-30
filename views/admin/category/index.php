@@ -1,4 +1,3 @@
-
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h3 class="fw-bold mb-1">
@@ -29,12 +28,13 @@
                         <th>Slug</th>
                         <th>Mô tả</th>
                         <th class="text-center">Trạng thái</th>
+                        <th class="text-center" style="width: 120px;">Hành động</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if (empty($categories)): ?>
                         <tr>
-                            <td colspan="5" class="text-center py-4 text-muted">
+                            <td colspan="6" class="text-center py-4 text-muted">
                                 Chưa có dữ liệu danh mục nào.
                             </td>
                         </tr>
@@ -56,6 +56,12 @@
                                         </span>
                                     <?php endif; ?>
                                 </td>
+                                <td class="text-center">
+                                    <a href="index.php?page=category&action=edit&id=<?= $item->id ?>"
+                                       class="btn btn-warning btn-sm">
+                                        Sửa
+                                    </a>
+                                </td>
                             </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>
@@ -64,4 +70,3 @@
         </div>
     </div>
 </div>
-

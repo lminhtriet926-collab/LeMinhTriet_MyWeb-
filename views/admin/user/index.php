@@ -30,6 +30,7 @@
                         <th>Email</th>
                         <th class="text-center">Vai trò</th>
                         <th class="text-center">Trạng thái</th>
+                        <th class="text-center" style="width: 120px;">Hành động</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -67,6 +68,12 @@
                                             Khóa
                                         </span>
                                     <?php endif; ?>
+                                </td>
+                                <td class="text-center">
+                                    <a href="index.php?page=category&action=edit&id=<?= $item->id ?>" 
+                                       class="btn btn-warning btn-sm">
+                                        Sửa
+                                    </a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

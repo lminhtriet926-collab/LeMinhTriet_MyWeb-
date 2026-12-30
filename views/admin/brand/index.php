@@ -6,9 +6,11 @@
         </h3>
         <span class="text-muted small">Tổng cộng: <strong><?= count($brands) ?></strong> thương hiệu</span>
     </div>
-    <a href="<?= BASE_URL ?>/admin/index.php?page=brand&action=create" class="btn btn-primary">
-        <i class="bi bi-plus-lg me-1"></i> Thêm thương hiệu
-    </a>
+    <a href="index.php?page=brand&action=create" class="btn btn-primary">
+    <i class="bi bi-plus-circle me-1"></i>Thêm thương hiệu
+</a>
+
+
 </div>
 
 <?php if (!empty($error)): ?>
@@ -28,7 +30,9 @@
                         <th>Tên thương hiệu</th>
                         <th>Slug</th>
                         <th class="text-center">Trạng thái</th>
+                        <th class="text-center" style="width: 120px;">Hành động</th>
                     </tr>
+                    
                 </thead>
                 <tbody>
                     <?php if (empty($brands)): ?>
@@ -39,6 +43,7 @@
                         </tr>
                     <?php else: ?>
                         <?php foreach ($brands as $item): ?>
+                            
                             <tr>
                                 <td class="ps-4 fw-semibold text-muted">#<?= $item->id ?></td>
                                 <td class="fw-semibold"><?= htmlspecialchars($item->name) ?></td>
@@ -53,6 +58,12 @@
                                             Ẩn
                                         </span>
                                     <?php endif; ?>
+                                </td>
+                                <td class="text-center">
+                                    <a href="index.php?page=category&action=edit&id=<?= $item->id ?>" 
+                                       class="btn btn-warning btn-sm">
+                                        Sửa
+                                    </a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
